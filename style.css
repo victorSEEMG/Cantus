@@ -1,0 +1,387 @@
+:root {
+    font-size: 9px;
+    --main-color: rgba(57, 53, 47, 1);
+    --black: #131313;
+    --bg: rgba(168, 139, 99, 1)
+    ;
+    --border: 0.1rem solid rgba(255, 255, 255, 0.3);
+    --color-cream: #f5f0e6;
+  --color-cream-soft: #e8e0d0;
+  --color-gold: #c9a96e;
+  --color-gold-light: #d4b896;
+  --color-dark: #0f0e0c;
+  --color-dark-soft: #1a1814;
+  --color-white: #ffffff;
+  --color-text: #f0ebe3;
+  --color-text-muted: #c8c0b0;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --header-height: 80px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: "Roboto", sans-serif;
+}
+
+body {
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.caixa-imagem {
+    position: fixed;
+    z-index: -3;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.caixa-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.mascara {
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(109deg, rgba(10, 12, 16, 0.35) 25%, rgba(10, 12, 16, 0.35) 25%);
+}
+
+main {
+    padding-top: 10rem;
+    min-height: calc(100vh - 6rem);
+}
+
+section {
+    padding: 3rem 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    border-bottom: var(--border);
+    width: 100%;
+}
+
+.header section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2rem;
+    position: relative;
+}
+
+.header section a img {
+    height: 6rem;
+    display: block;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.nav-menu a {
+    font-size: 1.8rem;
+    color: #fff;
+    transition: 0.3s ease;
+    padding-bottom: 0.4rem;
+    border-bottom: 0.2rem solid transparent;
+}
+
+.nav-menu a:hover {
+    color: var(--main-color);
+    border-bottom-color: var(--main-color);
+}
+
+/* Menu Hambúrguer */
+.menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 3.2rem;
+    height: 2.4rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.menu-btn span {
+    display: block;
+    width: 100%;
+    height: 0.3rem;
+    background-color: #fff;
+    border-radius: 0.2rem;
+    transition: all 0.3s ease;
+}
+
+/* Ícone hambúrguer virando um X */
+.menu-btn.ativo span:nth-child(1) {
+    transform: translateY(1.05rem) rotate(45deg);
+}
+
+.menu-btn.ativo span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.ativo span:nth-child(3) {
+    transform: translateY(-1.05rem) rotate(-45deg);
+}
+
+/* Seção Principal (Home) */
+.caixa-principal {
+    min-height: calc(100vh - 10rem);
+    display: flex;
+    align-items: center;
+}
+
+.caixa-principal div {
+    max-width: 65rem;
+}
+
+.caixa-principal div h3 {
+    color: #fff;
+    font-size: 5.5rem;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.caixa-principal div p {
+    font-size: 1.9rem;
+    color: #e0e0e0;
+    font-weight: 300;
+    padding: 1.5rem 0;
+    line-height: 1.8;
+}
+
+.botao-link {
+    background-color: var(--bg);
+    cursor: pointer;
+    margin-top: 1.5rem;
+    display: inline-block;
+    font-size: 1.7rem;
+    font-weight: 500;
+    color: #010103;
+    padding: 1.2rem 3rem;
+    border-radius: 0.4rem;
+    transition: 0.3s ease;
+}
+
+.botao-link:hover {
+    background-color: rgb(232, 194, 144);
+    transform: translateY(-2px);
+}
+
+/* Cards de Profissões / Sobre */
+.caixa-sobre h2 {
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    padding-bottom: 3rem;
+    font-size: 4rem;
+    margin-left: 0;
+}
+
+.caixa-sobre h2 span {
+    color: var(--main-color);
+}
+
+.caixa-sobre .sobre-container {
+    border-radius: 0.8rem;
+    border: var(--border);
+    display: flex;
+    align-items: stretch;
+    background-color: var(--black);
+    overflow: hidden;
+    flex-wrap: wrap;
+    margin-top: 15%;
+}
+
+.caixa-sobre .sobre-container .sobre-imagem {
+    flex: 1 1 40rem;
+    min-height: 30rem;
+}
+
+.caixa-sobre .sobre-container .sobre-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.caixa-sobre .sobre-container .sobre-texto {
+    flex: 1 1 50rem;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.caixa-sobre .sobre-container .sobre-texto h3 {
+    font-size: 2.8rem;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+}
+
+.caixa-sobre .sobre-container .sobre-texto p {
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #f1f1f1;
+    line-height: 1.7;
+    padding: 0.8rem 0;
+}
+
+.motivo h3 {
+    font-size: 3.2rem;
+    color: var(--main-color);
+    margin-top: 2rem;
+}
+
+/* Modal de Endereço */
+.modal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--black);
+    border: var(--border);
+    border-radius: 0.8rem;
+    padding: 2.5rem;
+    gap: 2rem;
+    z-index: 200;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    max-width: 65rem;
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.modal.ativo {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal iframe {
+    width: 100%;
+    height: 35rem;
+    border-radius: 0.5rem;
+}
+
+.mascara-modal {
+    visibility: hidden;
+    opacity: 0;
+    z-index: 150;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 12, 16, 0.85);
+    transition: all 0.4s ease;
+}
+
+.mascara-modal.ativo {
+    visibility: visible;
+    opacity: 1;
+}
+
+.titulo {
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 3rem;
+}
+
+.titulo span {
+    color: var(--main-color);
+}
+
+/* Rodapé */
+.rodape {
+    text-align: center;
+    color: #fff;
+    background: rgba(25, 24, 22, 1);
+    border-top: var(--border);
+    width: 100%;
+    padding: 2rem;
+    margin-top: 4rem;
+}
+
+.rodape h5 {
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+/* =========================================
+   RESPONSIVIDADE (TABLETS E CELULARES)
+   Ativa o Menu Hambúrguer abaixo de 1024px
+========================================= */
+@media (max-width: 1024px) {
+    .menu-btn {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 8.5rem;
+        right: -100%;
+        width: 26rem;
+        height: calc(100vh - 8.5rem);
+        background-color: var(--bg);
+        border-left: var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 3rem 2.5rem;
+        gap: 2.5rem;
+        transition: right 0.4s ease;
+    }
+
+    .nav-menu.ativo {
+        right: 0;
+    }
+
+    .nav-menu a {
+        font-size: 2.2rem;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        font-size: 8px;
+    }
+
+    .caixa-principal div h3 {
+        font-size: 4rem;
+    }
+
+    .caixa-sobre .sobre-container .sobre-imagem {
+        min-height: 25rem;
+    }
+}
